@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForwardStartups Store Front</title>
+<meta name="description" content="Score your startup idea out of 100 for free, then get the tools to fix what's weak: launch, first customers, outreach, pricing and runway.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One visual world: graphite, one signal accent. Layout: the page answers three questions in order -
+   what is this (hero), where do I start (three steps), what can I buy (rows keyed by the buyer's problem, then the kit). */
+:root{color-scheme:dark;--bg:#0B0B0C;--surface:#131315;--raised:#1A1A1D;--line:#2A2A2E;--ink:#F5F5F7;--mut:#A1A1A6;
+ --signal:#FF6A3D;--free:#34C77B;--gold:#E8D3A2;--display:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--signal);color:#0B0B0C}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--display);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:84px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:auto;padding:0 max(5vw,20px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.logo i{width:0;height:0;border-left:12px solid var(--signal);border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.bar a.quiet{font-size:15px;color:var(--mut);text-decoration:none}.bar a.quiet:hover{color:var(--ink)}
+h1{font:600 clamp(40px,8.4vw,84px)/.98 var(--display);letter-spacing:-.04em;margin:0;text-wrap:balance}
+h2{font:600 clamp(28px,4.6vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.lede{font-size:clamp(18px,2.3vw,21px);color:var(--mut);max-width:34em;margin:22px 0 0}
+.lede b{color:var(--ink);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font:600 17px var(--display);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1),background .14s,border-color .14s}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--signal);color:#0B0B0C}.btn.go:hover{background:#ff8259}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}.btn.ghost:hover{border-color:#4a4a52}
+.btn.gold{background:var(--gold);color:#0B0B0C}.btn.gold:hover{background:#f1e2bd}
+.btn.small{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:8px}
+.hero{overflow-x:clip;display:grid;gap:36px;align-items:center;padding:clamp(28px,6vw,72px) 0 clamp(48px,8vw,96px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.who{margin-top:18px;font-size:15px;color:var(--mut)}
+.score:before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,106,61,.20),transparent 70%);filter:blur(18px)}
+.score svg,.score .num{position:relative}
+.score{perspective:900px;position:relative;width:min(100%,360px);aspect-ratio:1;margin-inline:auto}
+.score svg{width:100%;height:100%;display:block}
+.score .num{position:absolute !important}
+.score .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score .num b{font:200 clamp(84px,22vw,132px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.score .num span{color:var(--mut);font-size:15px;margin-top:4px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.tilt .num{transform:translateZ(46px)}
+.halo{position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(255,106,61,.28);transform:translateZ(-60px)}
+.halo.h2{inset:-4%;border-color:rgba(245,245,247,.08);transform:translateZ(-130px)}
+.arc{stroke-dasharray:1257;stroke-dashoffset:352}
+section{padding:clamp(44px,7vw,88px) 0;border-top:1px solid var(--line)}
+.sub{color:var(--mut);max-width:38em;margin:0 0 30px}
+.demo{margin-top:22px;max-width:520px;background:linear-gradient(160deg,#1d1d21,#131315);border:1px solid #34343a;border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dscore{color:var(--mut);font-size:15px}.dscore b{font:200 44px/1 var(--display);color:var(--ink);letter-spacing:-.03em;margin-right:2px}
+.dline{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.dline span{color:var(--mut)}.dline b{font-weight:500;text-align:right}.dline.next b{color:var(--signal)}
+
+/* ---- scroll scene: the wall of ideas ---- */
+.scene{border-top:0;padding:0;margin:0 calc(-1*max(5vw,20px))}
+.stage{position:relative;min-height:640px;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#1b1b1f,#0B0B0C 75%)}
+.js .scene{height:440vh}.js .stage{position:sticky;top:0}
+.board{position:absolute;inset:0;transform-origin:50% var(--py,42%);will-change:transform;background-image:linear-gradient(#141417 1px,transparent 1px),linear-gradient(90deg,#141417 1px,transparent 1px);background-size:44px 44px}
+.marks{position:absolute;inset:0;width:100%;height:100%}.marks path{fill:none;stroke:rgba(245,245,247,.10);stroke-width:.35;stroke-linecap:round}
+.note{position:absolute;width:var(--n);height:var(--n);margin:calc(var(--n)/-2) 0 0 calc(var(--n)/-2);display:grid;place-items:center;text-align:center;padding:8%;font:700 calc(var(--n)*.17)/1.05 "Caveat","Segoe Print",cursive;color:#1b1b1d;border-radius:3px;box-shadow:0 14px 26px -12px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.25) inset;will-change:transform,opacity}
+.stage{--n:clamp(86px,24vw,168px)}
+.paper{background:#EDE6D6}.gold{background:#E8D3A2}.hot{background:#FF8A63}.ash{background:#3a3a40;color:#e9e9ec}
+.note:before{content:"";position:absolute;top:-6px;left:50%;width:34%;height:12px;margin-left:-17%;background:rgba(245,245,247,.22);border-radius:2px}
+.pick{position:absolute;left:50%;top:var(--py,42%);width:var(--n);height:var(--n);margin:calc(var(--n)/-2) 0 0 calc(var(--n)/-2);perspective:700px;z-index:3}
+.flipper{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;margin:0;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{position:absolute;width:100%;height:100%;margin:0;transform:rotate(-3deg)}
+.face.back{transform:rotateY(180deg);background:#131315;border:1px solid #2f2f35;border-radius:50%;display:grid;place-content:center;text-align:center;box-shadow:0 0 60px -10px rgba(255,106,61,.45)}
+.face.back svg{position:absolute;inset:0;width:100%;height:100%}
+.face.back b{font:200 calc(var(--n)*.42)/1 var(--display);letter-spacing:-.05em;color:var(--ink);position:relative}
+.face.back i{font:400 calc(var(--n)*.085)/1.2 var(--display);color:var(--mut);font-style:normal;position:relative}
+.weak{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;font:500 calc(var(--n)*.085) var(--display);color:var(--ink);background:#1A1A1D;border:1px solid var(--line);border-radius:20px;padding:4px 10px;opacity:0}
+.plabel{position:absolute;transform:translate(-50%,-50%);font:500 calc(var(--n)*.1) var(--display);color:var(--mut);letter-spacing:.02em;opacity:0;white-space:nowrap}
+.shade{position:absolute;inset:auto 0 0 0;height:66%;background:linear-gradient(transparent,rgba(11,11,12,.92) 38%,#0B0B0C 80%);pointer-events:none}
+.caps{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,20px) 108px;max-width:1080px;margin:auto}
+.cap{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:108px;opacity:0;transform:translateY(18px);transition:opacity .35s ease-out,transform .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.cap.show{opacity:1;transform:none;pointer-events:auto}
+.cap h1{font-size:clamp(36px,7.4vw,76px)}.cap h2{font-size:clamp(30px,6vw,60px);max-width:16em;margin:0}
+.cap .lede{margin-top:14px}.cap .cta{margin-top:20px}
+.hint{display:none;margin:18px 0 0;font-size:13px;color:var(--mut)}.js .hint{display:block}
+.hint:after{content:"";display:inline-block;width:1px;height:22px;background:var(--mut);margin-left:10px;vertical-align:middle}
+@media(min-width:860px){.caps,.cap{bottom:56px}.cap{bottom:56px}}
+.steps{display:grid;gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.steps li:before{content:counter(s);grid-row:1/4;font:200 54px/1 var(--display);color:var(--mut);font-variant-numeric:tabular-nums;width:38px}
+.steps h3{margin:0;font:600 20px var(--display);letter-spacing:-.01em}
+.steps p{margin:0;color:var(--mut);font-size:16px}
+.steps .price{font-weight:500;font-size:15px;margin-top:6px}
+.steps .price a{text-underline-offset:4px}
+.free{color:var(--free)}
+.rows{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 16px;padding:20px;border-bottom:1px solid var(--line);align-items:start;transition:background .15s}
+.row:last-child{border-bottom:0}.row:hover{background:var(--raised)}
+.row img{width:76px;height:76px;border-radius:14px;border:1px solid var(--line)}
+.row .say{font:600 clamp(19px,2.4vw,23px)/1.2 var(--display);letter-spacing:-.015em;margin:0}
+.row .what{margin:6px 0 0;color:var(--mut);font-size:16px}
+.row .what b{color:var(--ink);font-weight:500}
+.row .buy{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.row .amt{font:200 34px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fmt{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.kit{display:grid;gap:26px;align-items:center;background:radial-gradient(120% 120% at 100% 0%,rgba(232,211,162,.13),transparent 60%),var(--surface);border:1px solid #3a352a;border-radius:24px;padding:clamp(22px,4vw,44px)}
+.kit img{border-radius:16px;border:1px solid var(--line)}
+.kit ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mut);font-size:16px}
+.kit li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.kit li span:last-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.kit .total{display:flex;align-items:baseline;gap:14px;margin:22px 0 18px;flex-wrap:wrap}
+.kit .total b{font:200 72px/1 var(--display);letter-spacing:-.04em;color:var(--gold)}
+.kit .total s{color:var(--mut);font-size:20px}
+.kit .total span{font-size:15px;color:var(--mut)}
+.pass{display:grid;gap:20px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);background:var(--surface)}
+.pair{display:grid;gap:14px}
+.freecard{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 16px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;align-items:start}
+.freecard img{width:76px;height:76px;border-radius:14px;border:1px solid var(--line)}
+.freecard h3{margin:0;font:600 20px var(--display)}.freecard p{margin:4px 0 12px;color:var(--mut);font-size:16px}
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font:600 19px var(--display);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--mut);font-weight:400}.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 20px;color:var(--mut);max-width:40em}
+footer{border-top:1px solid var(--line);padding:32px 0 20px;color:var(--mut);font-size:15px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--mut)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px max(5vw,20px) calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,12,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dock span{font-size:15px;color:var(--mut)}.dock span b{color:var(--ink);font-weight:500;display:block}
+@media(min-width:860px){
+ body{padding-bottom:0}.dock{display:none}
+ .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+ .steps{grid-template-columns:repeat(3,1fr)}.steps li{grid-template-columns:1fr}.steps li:before{grid-row:auto;margin-bottom:10px}
+ .row{grid-template-columns:76px minmax(0,1fr) auto;align-items:center;padding:22px 26px}
+ .row .buy{grid-column:auto;margin:0;gap:20px;justify-content:flex-end}
+ .kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pair{grid-template-columns:1fr 1fr}
+ .pass{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+ .js .rv.side{transform:translateX(-26px)}
+ .js .rv.flip{transform:perspective(1100px) rotateY(-22deg) rotateX(8deg) translateY(30px) scale(.94);transform-origin:left center;transition-duration:1s}
+ .js .rv.in{opacity:1;transform:none}
+ .arc{animation:draw 1.5s cubic-bezier(.16,1,.3,1) .15s both}
+ @keyframes draw{from{stroke-dashoffset:1257}}
+}
+</style></head><body>
+<div class="wrap">
+<div class="bar"><a class="logo" href="#top"><i></i>ForwardStartups</a><a class="quiet" href="#tools">Tools and prices</a></div>
+
+<section class="scene" id="top" aria-label="From a wall of ideas to a plan">
+ <div class="stage">
+  <div class="board" id="board">
+   <svg class="marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 Q30 10 46 30 T92 20" /><path d="M12 82 Q40 92 60 74 T94 84"/><path d="M70 8 L78 14 L72 20"/><path d="M20 60 q6 -8 12 0 t12 0"/></svg>
+   <div id="ideas"></div>
+   <div class="pick" id="pick"><div class="flipper" id="flip">
+     <div class="face front note paper"><span>Meal prep for night-shift nurses</span></div>
+     <div class="face back"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2A2E" stroke-width="2"/><circle id="sarc" cx="60" cy="60" r="52" fill="none" stroke="#FF6A3D" stroke-width="4" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg><b id="snum">72</b><i>out of 100</i></div>
+   </div><div class="weak" id="weak">Weakest spot: first customers</div></div>
+   <div id="plan"></div>
+  </div>
+  <div class="shade"></div>
+  <div class="caps">
+   <div class="cap c1 show"><h1>Stop guessing if your idea will make money.</h1><p class="lede">Score it out of 100 today, <b>free</b>. See exactly what's weak, fix it, and go get your first paying customer.</p><div class="cta"><a class="btn go" href="https://forwardbizstartups.github.io/idea-inspection">Score my idea free</a><a class="btn ghost" href="#tools">See tools and prices</a></div><p class="hint">Scroll</p></div>
+   <div class="cap c2"><h2>You have a wall of ideas. Pick the one you can't stop thinking about.</h2></div>
+   <div class="cap c3"><h2>Score it out of 100. See exactly what's weak.</h2><p class="lede">An example score. Yours takes a few questions.</p></div>
+   <div class="cap c4"><h2>Then fix it, and go get your first sale.</h2><div class="cta"><a class="btn go" href="https://forwardbizstartups.github.io/idea-inspection">Score my idea free</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="start">
+ <h2>Start free. Pay only when it's useful.</h2>
+ <p class="sub">Three steps, in this order. Step one costs nothing and already tells you where your idea is weak.</p>
+ <ol class="steps">
+  <li class="rv"><h3>Get your score</h3><p>The Idea Inspection scores your idea and your plan out of 100.</p><p class="price free">Free · <a href="https://forwardbizstartups.github.io/idea-inspection">Start now</a></p></li>
+  <li class="rv"><h3>See what to fix</h3><p>The Full Report + Action Plan explains your score and what to do about it.</p><p class="price">$5 · <a href="https://forwardbizstartups.gumroad.com/l/idea-inspection-report?wanted=true">Get the report</a></p></li>
+  <li class="rv"><h3>Fix the weak spot</h3><p>One tool per problem. Buy the one you need, or all five in the kit.</p><p class="price">From $9 · <a href="#tools">See the tools</a></p></li>
+ </ol>
+ <div class="demo rv flip" aria-label="Example result">
+  <div class="dhead"><span class="fmt">Example result</span><span class="dscore"><b>72</b>/100</span></div>
+  <div class="dline"><span>Weakest spot</span><b>Getting first customers</b></div>
+  <div class="dline"><span>Costing you</span><b>Every week without a sale</b></div>
+  <div class="dline next"><span>Next step</span><b>First 10 Customers Playbook</b></div>
+ </div>
+</section>
+
+<section id="tools">
+ <h2>What's standing between you and your first sale?</h2>
+ <p class="sub">Pick the problem. Each tool fixes one, and it's yours the moment you pay.</p>
+ <div class="rows">
+  <div class="row rv side"><img src="data:image/webp;base64,UklGRtgEAABXRUJQVlA4IMwEAABQHQCdASqYAJgAPrFUpEwnJSOlKvRJGOAWCWdu3rAOIJWDMBbSr6FNG74PqOz5OCf1d1m+gB+d/Rg0HPVfsDlTaOiUecI8qm2ruc3iZHn5Me8xFujRbHzxqfQy/U6jxkFvCzZcFnm4xuMKERG72Yt8XyghJwael3vsKu4ixgOLGlyeAjaB/yvtYJCt5pOMXZaVaTWWIhS3iJqqIx0l1tB3KjsoOjPj5cTYlnma8okrD59wCsigyLTfIJVdlTnUPWndBe9ZK18Q4zx5Huv9Y2VDAjnKxqfp6s1mz83Y3MH/ZUO5/ZDU+3pHmLkowm7nOUcn0AAA/vfggzpjvbfmmxxxP2Q44/VRMCQKlBopbRMnsjXqTPB8YJdeVaDVysw1+Eg1GmSuIZXkGkmpG2i7OYDi7xrV8FztLYmyyRpNnX2UKiXemKa+ANhzyl1RsAsjbrrFBUITt/C0rQ953z45VqS7QMWPSO905pMYJvgZFH7A7C3vs2BVk/Tz1qrfPqt7fnjQCEcSTEdvkAsjD4sy9j/+z4rmTrCCrnD7kfWg4q4eomWvMINtAHQoKOOaheKvhYX2wfJmhja5xHHm75MZwIdw5p+fMGKQa5e2jIecdWloznty9wLM0TnQ2EqBRNNoNHNu/W5xnS5Jr6LYINey5MgHI5kZ7RNTKZHoOxNQtBU5NjTrXOoTVxx+wYirfbkJqdmeSTzLT+iadRI5cva6PxRMyqiIZF6s5IOLbUfa5g778VwnHiu78nH6adUKZXJEXX6NA1PQl2Dys1HVat84LKH62ojFiC7RBqVmzEg0ZqCed/NmePqhgr/wg3KWlMxiymMlK4W47Jznj6uuz6Oa+SsPurbO20rEzxcrZ6mOLeyiE9B8VnxRadaY1xMPrrsiAsae7nV4luBhdjH+Qfv20KxdFrrQRz+RK5jvy1pG+NExGWrZF7IRQGck4WygBKIMBjfSUO2O1dC2Bu0TTotum8gCp4PIXxZZvKl18ZzDMrgwUXfjcbp65SUu9O+T0J5d4gWSumpOnlLPa7RfG0r91389py2elT9SHsWxdjjYs2t/5VrjFVBkJkfGpSuiPifidgaKKCsmVoC/taM2YLlAOGxRxOtDXRS7hd0vExqyoHvvn+w/2uSesu0R3zwNH8rXOZI3X8lHyQ5uXfXvso+BzpVVZWPOUHIzdo98ZH/jEFOK3n/ChC3naABEYQCcEqbZnc3OWuF7boDvSvyLxC23BBPcO7BapT7nTyLLa1Oubn1hiUkAdkLYdcWA8MS2TJiaJw2tNTeDjmuUImObo8QWmoWrh+YXdO0aOxnW6G5dcC9Z0KNkZz+T8zQ/kYffdAFtvqtrKgvYePDDP5MU0I7u1dDgqrXsUpib6vb2gIvSAJpaCEApcOyzndrKl0g+RaCPh7IFVjfX52X4rPfhSK3b2wm/JTCggx+LuT5VtWSEKXfoyidiyvWUIzK30OVeFlexNY4qWkPt1xNmT/S3nagqFDoT685RKPZvmDEF1L2K+pa1voW4t9NoIHeFnYWEDaj+sJbRMyjs1dhRAM6LqXwTT4l3aGU0dnD8MFVc/+P8TcCNmwU2M74zoe/Mle40bG3kjaBQY1vhJ2Ziwd4RFdjQIY7J4xc40q5SAAAAAAAA" alt="" width="76" height="76"><div><p class="say">"I want to launch but I have no budget."</p><p class="what"><b>The $0 Launch Plan.</b> 30 days from idea to first paying customer. <span class="fmt">PDF</span></p></div><div class="buy"><span class="amt">$9</span><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/zero-dollar-launch-plan?wanted=true">Get the plan</a></div></div>
+  <div class="row rv side"><img src="data:image/webp;base64,UklGRugEAABXRUJQVlA4INwEAAAwHQCdASqYAJgAPrFUpEwnJSOlKbPJYOAWCWdu3V5fMZbST6LNG76spY4/3V+pTdD8bt5d0Nmff6h9gsoV0CMY2PSekHbxm0BYcbq+DoAOCmN49AWhJ/8kfS0txbNHqC3gEcV0xvKyoXLJwAdKht4Inp7+E+28LQWMKhfUNHljs5tUf8aUVstEm1N/7QAFSswuI3n0mxCVGljHbIPYyxSmN8jBTdVCGFt4a7WI4VEcXI2z5kBcKRK55n5XT3q3Z88vAfjfab7OeNjiJ6zmJuxrz19vuy9fleZ7v6jNMQDy5bonkCo1ZXfIcqD1WyiQB2P8AAD+9+CDrxiusPCDnq7mMBwePviUiRUoNFLaJk9ka9SZ3S+jcJ6TrHs2AeiKodcrXrTeOYaJgr7kD804EKZQYV4NrRk//otyXdByHtkJJ422xGZc79Zt9fJzerZBONxCgbyqgB6ycuqgbjI+EvvFfW2Bj+h/FUlpeSB6SsBk76pO9ltr/rnzL7zBahbjifUUHtnbSuQ4UISZ3ixLicUVeXXHo2qpzCj/PwZgv4Mv89kUmV+nJWXhons4uzXMRH9bAehB2U9PF7+RGNeT2oqHoLhHzmVsU6qEzIzfH2om95/d6pngQ7MVbHnT2hCGUibgINRtk1fDNlVe4bw1u+/vKoSkbA40RPJQmQYcsePr7xu5X6PIGBqesWZ5K1/m7vyGADS+e4YId5TLXBHaE1Bg0FkDPmwJaUOE9ErgXiMtRpnh4LyodFLroqBjoiLI8noTC5YdcKlv5vZ9D3eHQ9kwMHTQ7l9IJOGR8tVnr8SY+HUx5JxMBqW5d21ZVLGskBpop5wnvtUD5NFPTY7gmagQCoW8lM4aqoTvjLVbvoR5dAyj8eBBkhFtlQP6Tq1yydfAT7bKf09JU3uDJdo3tdV36+mN5jKjjEByaNsMhp66lF/BOsY5PhXmwc8FzFdNrumoDPITVEAYfLz5k5iZlJcyPMSP2KDKdX5zE7E54+Ymsb4bQDh+nFTgwINHNSZV+5+v97o/ygG2z7AbdsTwtVODHd2X10f5W6dEwNhVvEaZxLK1LKZ0e1kWziRT6jdouUyRxRCI6KpDS9fqwvoZGUDBa/2WRLLf5yVDzisdor0B/Ry+A+HsvedsYirgA56XBRzJ1JeY1eB3flRXzZEek2rlopjoQrfvAVS6et9upqIRkPjI3iMg0pR6fEfYakDzb6LR/Y4SSm8E/8lrhNwUqt9aUDlAkT4exoeo3gA/N3GRD09dMdtLLSovmHbdyQyIvCEtEmuM2wF+EkxnzJxNYCddl9dorfx/h8aDsbfq2PP8SNvYkboYkPBnmC7YnMuTiKiIAVIG3ZzdExM35RmG9gAAG/Tn+4rNKXWcr5T1/b8KeYkaz32xVVgjzt738Cr+aMCeifGEE0TLFwTiBLrKX6gQlkUlmZ3+xa5B/5/762eHugi1IzZ4rYJjrgVW8y7NR8OC5yq0kFov9IghTnLHWVdaok3M9gYMkYAlKX3sPG1Fvf00BC71CsK/HW352BMnFQ6uXxuf68IRma1C57CSBdNgL1KxenXRCO0MfsIVG3yG6TYqy8AUVSZXOdZtbXaDRfJD4T0frW4IIFOAJ2b7rv0R+JF505Q2V7Gl/I79g5JaKPYRv2B+74AAAAAAAA==" alt="" width="76" height="76"><div><p class="say">"I need my first customers."</p><p class="what"><b>First 10 Customers Playbook + Pipeline Tracker.</b> The playbook, and a tracker to work it. <span class="fmt">PDF + spreadsheet</span></p></div><div class="buy"><span class="amt">$19</span><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/first-10-customers?wanted=true">Get the playbook</a></div></div>
+  <div class="row rv side"><img src="data:image/webp;base64,UklGRggFAABXRUJQVlA4IPwEAAAwHQCdASqYAJgAPrFSpE2nJKOmJdHKWOAWCWdu3V6x4zg3bUiCqcihymt0+n8SP1j1rWgB+cPQSz5fTvsCfrH1vvSHKWwQtHlb2HnZdbNr6g85GNqkpj83GQrHvO76qcao70usOrTDcVSinRZTn6SNf9Vkoz+3/Pi47PfiX9CdZdzFSKWYRLmg4XABm3S5h19zqSAjExcZNugN/iW+0XA6u/DJW787+mcn0mNsk+PkSMqI8jtUY2RCtUFrKnhaQb95prbqbqKAdvWYJaTPbNbRY2hLNoiSJ+wodOLdaxvYERiKp4D4VhNEhwBfUX8Ay8CnIAD+9+CBJ2QmgMSNj1X5sdLm6uSkf3Ub7k2OoLmDdFsSKeKtDOHdPT2RptEX07TUpy8PmAhbtYK2IB6o4S08YSGnXVyxig9zpzafDilDS8ZPFPAo13UPNapOs220t8ErtFWh03qPiahJ1A2v9llYLw9GmNlv/2Dd38jiPCBZ9gA8k0OQWLtjb1egJamn1quVEygch7A/LyVrP7ooo85zQcjuOkuXtn9czADQoON5p1I/pE6oc7T9vv8Rv1yaPrISTgkcaOuzl1epSWgtfks2NhuMNBQyys4PK8xiqRI8TbnD6LWuZrShPkZcx1XrdgWDnLl5G5khhDupeoQXH4TmPi1kKVxqnr7OZSNCgCMN8OvwU6pC0CWHLXGQrS/RVvL3N7H4AYG1BMsZwBc085FSRhNGB9oiI36g1NJOZIUPFC8GiuQglz+OoVVvVl6g6CsanDuvjIPMzZFjrZClL3gFbhlUzQNGCRwtEYfXgxWAj6tPC8oQ3XABj7/WDqbdy7innKa4No4sAePhpf4lw1W20HcyUv1YbMYEpQYz12ItaQI4nVrlCmXq7uTIW9TCg2k6goNmbwZVd2BmD6MIzU3wwBkUx3K8Nj/HtEYhCTLJFLQOKHKKCb5qoLqfjFmOK2LLD885UEPBSKgT7mQJLWfMMSrm8pYjTelGUOS0FVQXl5lLIkEfZgIs1VpAR3WcAA5ffVjR/eviSCSzPkzzH37P62sS7n3xQPC50z81euxhiOficrnOjKVIFKZ12NqU5ohN/oIx1jvBj/f2PjTVf4udEQNXLwE7HMuJ6OfVlzOl5redFl2i2bFL7Fu5YxK+j9jnqwmpCvYnO0yPG5oD1JKEGSCdiovKv3Fko9cZZjDCEeh0cbvPC6plsRtmx4nP6Jc4a+kqWy+rzKghC/WHkSGbTv9tcg2ygP4d/Zkr352u4YWS9U94j1WgOg0d8xugriQZuAoV+2VjZiVq3+UtjeSys+zg99JqruVGYrgfCP47kqy8ljYaTU9YkCBsqE72h4oMMMluqP9q8LjMy6J7Mu8DuOPCxc4T/KcCNs62hwusu5VkqRp29nEl1utkeuP8eGLqSU2VgL+jYae0/xTYgPR0i/biiny9GFtD2jpajka2G728c5G9XeJLaeRTBPnvlL9d4I65DL7rDXw8ztDPC3X7wKxt4ITJZxHMRAlxwcoNTn8CiXx4TeXz7+/LshvVe2I3zIzMymFhS50BTKBoYK2OTytyUHqP9zT/xNnWtWaPyfP1xptQn3P+/E8A3qoa1qIzTKrHwNNSg1jpIt1u2xzfpeVfh1Z8V763jgJKwBrxyDEKwEfy/kXYEoEvkmUPoHkbJP0bqmxpB/nvhPJzT70ahKtnvV+WEAAAAAAA" alt="" width="76" height="76"><div><p class="say">"I don't know what to say to strangers."</p><p class="what"><b>Cold Outreach Script Pack.</b> Emails, DMs, follow-ups and replies to objections. <span class="fmt">PDF</span></p></div><div class="buy"><span class="amt">$15</span><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/cold-outreach-scripts?wanted=true">Get the scripts</a></div></div>
+  <div class="row rv side"><img src="data:image/webp;base64,UklGRoAEAABXRUJQVlA4IHQEAABQHACdASqYAJgAPrFUo0wnJSMlKfY5KOAWCWdu3V6y+W+ALFRWT5Ss/viKWpd2nhR9VfKg49iQD/c+oxnt+ovYGJ7TRQLZC25UZ1WtSkvt2fkx8iNihe0BQ+kvQexBbGWXzrtEztVAqUF+ZDjB4YQVjxSK8QxVQi9UJdVIkUvDgAn6s9nr2kHANIM3156KfxEnYIbc04u2kWcuz77oo92ca5kMK9Q4eoXHW5LXGeFarWAqQSE3JXvSmn19qGuMLllDk+K/oSWNV8lrAzh6moWb7PAkwxf1zYZGF6Hbsd2Zko0W0cVrf2K5avqwAP74PgRn6UdVtCkVVV4nudvH4s+V4sTUF8SjmT2Rr1KMuBCe66u4O1Otc6eu1w92ErsEJ3JrzA27jgemRx3mhCJefxQ6az9pLXGR4mRTJbchlX4ZGasT/gsTB2/03aUW4l3DEdhr0LWg/hvvNYOi7RTvbDIbPV2a7Q8B7zC6BoMqoTW6DbUPlyg0KMj8cOXHi5l/D8TEz4wSOdNSiJK3UirUdg9AnFhD1DsNPrFjl314foJYUvtVZBh58XDrcwdUkNNG73+0kO4i16ZUWLZ25l5klR9b1YxLUHvd366NYKjiA99KnAxEQK2EwYDI8vjkZwf7vUgMKWBwwneN0pnxecr/NYidF1bqwbRnxSicOoBB2zj4+zwYGxcP00DM4adWOuYkceRcCdPd2TiDpJZzqRhcdbjU14a7X6zzkCHVMEmJpuAZCvNvrTqd04g0fVFRJZQViVzxOylD5XQEuilZhVSUyojJ4QBU8GGCyooKncsDRFhCjfLuOgh3UizOdzzwOo/mk7ir9u4KkfMUUC1b/Kryxn//DbdCSoKePQnikanTsdcmSt4eGsySt6dx9FY1Ziddpee97HEbgjjLjJisrDDEsUAAINMk46u0B6JAbd1VLx2zOy9grc3ygWj/0pR78U6uRrvQGp98jfM/4X+3irD+G7GaCPI6CSDKp9J9/wbH7Y/aBC1j3BSXT0J6GgbaYMx/FQ/jgW+x3MUtuxdnWVSHNtxMcrTqXiXGQfDPkMb6tX9dTnnS3KLt98W3YDpxUg7V376JnEBOjgjBVllYQBdJTtI8rc+Ll8v1LIABoWBKSXKrKFkGvJCsv+KQ9FPzvUxv1NgvOQE9L7P0SBpqYnaP4lGgKSH4/btg/7l/fES3WwMdmtfqeTn3tPOHVHt9n6RNiR+oYzmgHLYCxttsRCTRpuRaQpeW+KdYH5cRnSptCwxZR0mCCCyOpzJJjhg1e38LJyssSYsGby56zLxPJCWv6K0qH8LdylScsazSnRYkiPvy25U/RCKwkFjkaIVjJAe2So5v6GNGzK+VBNYa9Gz4cZoeTICqPbv6yOvyF/uJXj/+xat+TEtipcclj4PblFl17upXiF0atwP97omO25r+ilF18q6Fi6QtoUI+Vw4zzYkeNtsOdvMhVZs6ZBfPV5MHIYcxI0GzEriqmVRfpcufr5erA5m8uY6CIMqqqewNG8FOAAAAAAA=" alt="" width="76" height="76"><div><p class="say">"I don't know what to charge."</p><p class="what"><b>Startup Pricing Calculator.</b> Find a price you can defend. <span class="fmt">Calculator</span></p></div><div class="buy"><span class="amt">$12</span><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/pricing-calculator?wanted=true">Get the calculator</a></div></div>
+  <div class="row rv side"><img src="data:image/webp;base64,UklGRooFAABXRUJQVlA4IH4FAABwHgCdASqYAJgAPrFMo04nI6OmJDFKkOAWCWdu3V6y93xdCQtpRI7sSY6KcI3T/km+Cn3r7AH8p/uvoGZ8HpL2B/1v35kmCV+nIdzGdIhWpTBTP0fZZVWu4le8dV2Z2N9wEb5GzSMvW227JxVk90hqxQJ3X3sTWy2mFmLjA0lzyDMOrjULGFhSJREOmhlT9lnTffqO5zv9w/gZoC+r6zzwxJR59LzLMXE/Cud7WxD0yrLG32PPLpB1Dfj9lYufDlP7+ZkQJHYg2sWwTpwGiF0OyPjcRHoEcSl6cPnSz75RCDwoNta/gGZMFq8mYgk7Uu5bNP66fK1kJsAa2AAA/vg+AQuGrglvEf1VFh7wf2FZUxX+tKVKrT3JIgXWA7OIznFLmRe+PkqV3pZvbZfM+pPTxzI0OivORJYlkYTmX39/ToPvpdOicXDME1ao+YF8kLYH0eD5g0PGTxTwIUMIo+L6YS7QgDrW/5YFkkKbIHHX9HP9sQrdguwr8FqedTe5+n2UWgFR9cKuJsZaFk6h7tZuoHVLWxTNtFbwhA6GnIuopHMSbuCJnlVfH6i6A0/xTU8I8gGwCLYmP/bHWZX2oUA+9Q/YuX4HvbHY8Dl2OG1fWs3BLScDs7TM7moXjfKLkH71/sJxtDgxzQNoBk6P81uUNCDouz/5bEfO1tUTuByK1ZJQf26a4KvyA3Fhk9KZj8fw9XA5WKgGn+NZ/yh9jKJ+Q/xwFizRjz4caBx7pnPbN0dc3tPf3r2sujXnlAz5NsaJL3Jt7T9iFWuJjd4f4ZrT63GP3MW5corGdccQ4Z+xObVSBQ265WxKe6GaFaBINPJzUkiW3qpvmFyEFX/yZDOOyXuB/n8IWvp3zdZ6heccRTFr4Vsaz3ClyWyjPIaRgvVQjDleI1A1Chyn43x6Oj+TmrzkKhEOzFOHSgVD7B+jLFWFHb2o30CVvnHc/k6Jwo9w2Jx0CjC/fkd3EICqMNFJ/LCineJ4rY/w6V/HN6DgwExQ9Bu8HMv3Qc1O11DzB8i0+t8T/QJKJj4g1/5W0NWtbIV8uCpHFL01ju8yR49VVHEKM6LwxWomp4+0wkUwG399FjY7+P338FN/OWRV1CQ2icVPj58+LQFa8Ep0DU4eX15egX92Sm+KIfEthRIwe6fuHSAWWH1/vomTzTqpDK4KsUbt6831jH+6SkiAZD+f/4QpnMqS476XswP/vkz4N84PbnkjaexwBRq1REV/UX4piUHyzrrxmDk77arJzh0eS14m5zT83ZH+tjfr+oclygen4xU+smQw0q47L5lPuOvibz28E1fRBx9F1qLE/8Pb1FsO0/IhMXTnyrVt3i3v//tSV2Nl6o0dx9nJtIFW17KrtyzA4M3gv2NQPBp6Wh9/OGYc97xvoiFZEdJuVGjMr/qYzM2Vyz1OQ9Af/ensTxN3n31fCc9UF3WMKpfiPXxB+DyUzKXWuJulimgnQiYxN2z1PEQkQd1qyNUhEDYD4/+bRUc5PMwEO2lN/QDrnBXCks6u3mTQlvEBNjxpXjvH8oNtS6WWdNr/fifiWcOFwaXGBGaZ6RvufQtR9TKbiC3K/4B/rv/X2JqeOcurkJkW6/6vEneYQ2/3FV2p4Z/42nO4uscFMfAYUyyu1UMOC9s7mN08kVstt20PIjIc/9cZ3NdP0I33JOhD8cxcCh7l0XcDYR2oBjXgl32v/cdODZCQb1+hDJOqXbHC1U/XTa4ZkD1QfAH1YDvF1/tA5io408648/jXMY74bIO+2hLTUIh4TLl8jp6kibxvo+jJnMPbpa+Zmd72J3oC5s93znrZ0cX9WoMtAJNsE4IS/mul19/aes6E5vog7/DpMbNR4769gp+T947fA4IL1UAAAAAAAA==" alt="" width="76" height="76"><div><p class="say">"I don't know how long my money will last."</p><p class="what"><b>Lean Budget &amp; Runway Tracker.</b> Built for bootstrapped founders. <span class="fmt">Spreadsheet</span></p></div><div class="buy"><span class="amt">$12</span><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/lean-budget-runway-tracker?wanted=true">Get the tracker</a></div></div>
+ </div>
+</section>
+
+<section id="kit">
+ <div class="kit">
+  <div>
+   <h2>All five tools for $39.</h2>
+   <p class="sub" style="margin:0">The Bootstrapper Kit is every paid tool above in one download.</p>
+   <ul>
+    <li><span>The $0 Launch Plan</span><span>$9</span></li>
+    <li><span>First 10 Customers Playbook + Tracker</span><span>$19</span></li>
+    <li><span>Cold Outreach Script Pack</span><span>$15</span></li>
+    <li><span>Startup Pricing Calculator</span><span>$12</span></li>
+    <li><span>Lean Budget &amp; Runway Tracker</span><span>$12</span></li>
+   </ul>
+   <div class="total"><b>$39</b><s>$67</s><span>bought one by one</span></div>
+   <a class="btn gold" href="https://forwardbizstartups.gumroad.com/l/bootstrapper-kit?wanted=true">Get the kit for $39</a>
+   <p class="who" style="margin-top:14px">Instant download. Yours to keep.</p>
+  </div>
+  <img class="rv flip" src="data:image/webp;base64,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" alt="The Bootstrapper Kit">
+ </div>
+</section>
+
+<section id="free">
+ <h2>Not ready to spend? Two tools cost nothing.</h2>
+ <p class="sub">Use them as long as you like.</p>
+ <div class="pair">
+  <div class="freecard rv"><img src="data:image/webp;base64,UklGRsoEAABXRUJQVlA4IL4EAABwHACdASqYAJgAPrFSpE0nJKOlphG6QOAWCWdu3V7eGAL73xN7zZTXBTgd/D78j6CTQD9RfsV8BH65daMnOa4xjU5jOi0n3r/LBi0CrtGWYnYEzraYIdJlZigSnqd5MdMeQG599plohZqdbZOzYMaLuAzj0RMjy6iQCNp4bZuD8JDD7uSIwjKQks7hfeA+CzzzFV31sgVo9dS2/rMBfCDMSuiQGAJMv+1K7TkVSvAl35kDUW2QLKrz/f3l1Na+jaI0ZeWqyEFptdRPlMoJORJc23VeDiMcN4Jb0nTu+S1WQ51aMOoZTkAsf0u6AAD+9+Cg7Umt6dWhRAIOBZwlxex5dsUhD/pVsOvoxdNoM3EAcsg3Vk9XyP/9MLUACu5RUkKwTQda362A46PAOVj7szma/Yg/h0eVVtueB98Jm02f271rmuCnRGZqBVRJ2nJygr+ZAVXS7vh5MSy76eG+IayfS/AYtifEhuzIs5qPUk3//M7KTQZrTPZkWtL+8loWlUB7rn9HMlXMQLjD0Ya6LOezDiqdkJz5tsglSkZYv0htRdA8uI7H+Ab549wWMbFcNNlbmt6ok8IEvtY3dSlcWonEixoyV5EqZ5QG2/seH0QrOqGPyrS4jQQDZT4aR7g9D+6rzj1bJIXkgeTC+OqVymk1yp710YCqU/n1v2vAGQqKqdYaLRkPsC/qXvXkYxYnllm16yYhKS3Pvqd19ClCr+VvDIwUIOfRHc4+pTr5ppX5xBHSxVsdabfGEDwRdEX66qNZfOnybY5H4E7PjujeNGVmRZ3QCPg98Ea7HmY1VNUAuBnRi/xHmq8u63xwHnXFANwy2BCcKBdm9Sl9sjx40Z2qNPt1r7lpC9DERBga7FgXOPOLSQPjJlqX/tSPRY48GyYgOVSwIcgrwUWDGhaA6EJLmDhCYXvhvL8sWJnTmLyrjpKfCAcCS5WcsUq9R3VKS97Ji+nGTzXT7MrfgOirQL8EhV3pUhg/lC6LZLO7BLKeliUTCB+E1O+gD42pEERxDO61sILdRTdzVn2SMQgHoHzN3A7NEBM/PbrFDbjtjoge+AXVwy2XM2aa1mX3VX0BYv5HI7rFrveqnUPo343sHlqQgMrzRcP9+kM+a86Vxk2B/+9RaxdAUGM7AM5EFSTqDEeA90tX710hVSZUXdL59RsNuYeXK3lPLLmnW295HNv7yBvl08QL/VfvXNNYP4csxsprcoTbtZp55QX6fhTVu5pZddA5eZ7Hiz7SIfFGma0iwKL8ziz2cpfk+21dP/Pd+o5N6hUtOoO3oSdlcGJZIiNiite8ygPA6DZqaeoQwbM0jij0DgKlqgAF9iXW6nBjuI+iUskd/CsV7z4xMiRVe+pn5/dvXvpLhQvR01h14Ao37ucxc4h8cf0ec5yw7Y40jfxI3jDe4SjwtqD4BEaaLFqp62WcGyDbpb+NRWegl/P9ZZlFlQkl2hqJhE8DZUhGo7M3F5KwBrG25zTF9uG3/17qoQG1spk8cEbsnVSCFX5taSB9Vsi77Bt6v5ULSYaJ7w65ZfzDdhd+tNTu5kBNDE5GABEghjhhTQcwf4yFS8ahXbsONf1WXqYa/D1TUExuCJVwBdwMiSJr5OZqAAAAAA==" alt="" width="76" height="76"><div><h3>The Idea Inspection</h3><p>Score your startup idea and plan out of 100.</p><a class="btn go small" href="https://forwardbizstartups.github.io/idea-inspection">Score my idea free</a></div></div>
+  <div class="freecard rv"><img src="data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACQGgCdASqYAJgAPrFSpEynJKOlqfOpSOAWCWdu3V8YstFAC/R345TDA3SpzRvIl9UewR+upRYeNVyKZGVTHraNtHaVvxOApV/Pvtg8YTsRLAUZj+PkZ01P+kuB6yQKfDFHBwSMwOUO9PoMuiG/YJ6KwOm/u8xH6fuCYntGqgmYg0q2Ksv46nPUoCSo6tRSB/bZbNipRHKhJXssn6xIBFijOdka/FSgPO9qC3EGTIhzUe9zN+XH7U/mcySKeXf/r5ooV0BJOxeL0cGlnDVjtH4shi0cwnDbx6/pdntz4AD+9+DOrP0W5icSWUMSeydTqyitz6HPLbWCrt+3n0NWF2SULcf8IXiWW2psMwAPs++fbHXaefQJtlBMCPw345PIzL3oDNvUzf2jsw5kpiLCujlaP/QwElN/F3wNONEB/1X7YtuYrvHBV+pxizrldOALKe+Efy0NUqko3WzcUVb0uq/nQ3uulIoNUyeYdS3Chl0Qi7bGbclNMNr2qp5g1FSLmt+ueb+0rSzgECl1qeo0++u9W3O9DoKt47iTnRKiJt7eZU3atdjivbLL8ZyojfXMG6gjPErrb24XluukYz64AIjF4QqRywrHOF2R/jmBiFLEfnq2FDHzdV1YtkD3UVIKXkYr+Viv2YlW4GNY8uHt59LuLVnkdXQSQzHlNdyCpnQFEzPZ0dWOIUnEk0jEC9uEm2yEsHZ3kHDRH7d0fl/lqaEvyTthVDc4LwaD1DW1Zyikg3EG+9vm+wpj6CIRzf/JE34Q9Eg3ReaF5wQ/9+5hDP1wf4mkxhB+ZYRIqpy7L6XTUIuzWW+LI63XIZ5ygSMHCEgNH8RTX8zXu1FvQqPR+1v921DKyajho6hT+OE6e62kWMRCOvnWFl8zEizAArv5dItXPqwuyPGJxUPVE4XQPHYaTV19CoGEJxa2p3nu1jSUvtwsiUe0cDLxj5YxhIF+Vflq4Ww5W75vLEwPk0gv16rak7uwoR2ueXkaiAndDL5kcb/mh67s7RzWSVixeDRLSX5Wc7XJHRaCX1v7kM5qCvCBfjlXBwKdwcEpW1IKZwIsBLJD/ckzE4ZLiKQkZJ1OF+JSNYbswXmsNy/9seuvrB+lVrGXkchWnrIiN3oyijPk7AAypc97EJphnEjYism+GuyriqBmFs3/gP+QKL7L3CF2m0YBJz2W7tf9gLVecJxIwYFqJ7+DYaHVIJtR4KZNrqCO3qS9F4Mdgwvfr2oP57PJiSnB5u5LkcF2Kcu6aHTS1sSDYzUAdA+O/dEKiW3YLqkmqR9PLKUM5EGnGMxzv9nKWPJAcejfWA166rWlToFUwS/G+DubvXqUV64bnui3Jt722TB3/qTYI0ECyPWL61vgoqGUDNT94kIOeAXFKgyF/gNYnqp/f9pcoyzfar11GIl4VTcmnqUVp++taWF4bCjEQLH+FAE668ike9OTGP0pvGb+QJurSUHnos9QqJ13p2yyo25SJRM0TITmcW/P6DG9BpzBRfq+HfJcNNgyLRz/egDp1wpnXp5sHwU206XjuR9+uehixgFEwu4urXT48RuiCn5+1AOD7XhCDzfNtIbC70sAAAAAAA==" alt="" width="76" height="76"><div><h3>Startup Runway Calculator</h3><p>Know when your cash runs out.</p><a class="btn ghost small" href="https://forwardbizstartups.gumroad.com/l/runway-calculator?wanted=true">Get it free</a></div></div>
+ </div>
+</section>
+
+<section id="pass">
+ <div class="pass rv"><div><h2>Opening in January: Founder Pass</h2><p class="sub" style="margin:0">$19 a month. Every tool on this page the day you join, then a new tool and an action plan every month.</p></div><a class="btn ghost" href="mailto:forwardbizstartups@gmail.com?subject=Founder%20Pass%20first%20access">Get first access</a></div>
+</section>
+
+<section id="faq">
+ <h2>Before you buy</h2>
+ <div class="faq">
+  <details><summary>How do I get my files?</summary><p>Your download link appears right after you pay, and a receipt with the same link is emailed to you.</p></details>
+  <details><summary>What if a file doesn't work?</summary><p>Email us. If a file is broken or isn't what this page described, we fix it or refund you. These are instant downloads, so other sales are final. Not sure yet? Start with the free score.</p></details>
+  <details><summary>What do I need to open them?</summary><p>Guides are PDFs. Trackers are spreadsheets that open in Excel or Google Sheets.</p></details>
+  <details><summary>Where should I start?</summary><p>With the free score. It shows which part of your idea or plan is weakest, so you only buy the tool that fixes it.</p></details>
+  <details><summary>I have a question or a problem with an order.</summary><p>Email <a href="mailto:forwardbizstartups@gmail.com">forwardbizstartups@gmail.com</a>. We answer within a day.</p></details>
+ </div>
+</section>
+
+<footer><span>ForwardStartups · practical tools for early founders</span><span>@forwardbizstartups on Instagram, TikTok, YouTube and X</span></footer>
+</div>
+<div class="dock"><span><b>Free idea score</b>out of 100</span><a class="btn go small" href="https://forwardbizstartups.github.io/idea-inspection">Score my idea free</a></div>
+<script>
+(function(){
+ var ideas=[["Dog-walking app",14,16,-7,"gold"],["AI resume fixer",82,13,5,"paper"],["Local newsletter",30,30,4,"ash"],["Budget app",70,33,-5,"hot"],["Tutoring marketplace",12,46,6,"paper"],["Mobile car wash",88,50,-4,"gold"],["Niche job board",28,64,-6,"hot"],["Podcast editing",74,66,7,"paper"],["Gym for seniors",50,14,3,"ash"],["Etsy for teachers",50,72,-3,"gold"]];
+ var plan=[["One-line pitch",17,24,-4,"paper"],["Landing page",17,42,3,"gold"],["First sale by day 30",17,60,-2,"hot"],["What it costs you",83,24,4,"gold"],["What they'd pay",83,42,-3,"paper"],["A price you can defend",83,60,2,"hot"],["10 people to ask",50,66,-2,"paper"]];
+ var labels=[["Launch plan",17,11],["Pricing",83,11],["First customers",50,80]];
+ var ib=document.getElementById('ideas'),pb=document.getElementById('plan');if(!ib)return;
+ var fy=innerWidth<700?.66:.7,py=42*fy;document.querySelector('.stage').style.setProperty('--py',py+'%');
+ function mk(a,cls){var d=document.createElement('div');d.className='note '+a[4]+(cls||'');d.style.left=a[1]+'%';d.style.top=(a[2]*fy)+'%';d.style.transform='rotate('+a[3]+'deg)';d.dataset.r=a[3];d.innerHTML='<span></span>';d.firstChild.textContent=a[0];return d}
+ var I=ideas.map(function(a){var d=mk(a);ib.appendChild(d);return d});
+ var P=plan.map(function(a){var d=mk(a);d.style.opacity=0;pb.appendChild(d);return d});
+ var L=labels.map(function(a){var d=document.createElement('div');d.className='plabel';d.textContent=a[0];d.style.left=a[1]+'%';d.style.top=(a[2]*fy)+'%';pb.appendChild(d);return d});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.documentElement.classList.add('js');
+ var scene=document.getElementById('top'),board=document.getElementById('board'),flip=document.getElementById('flip'),arc=document.getElementById('sarc'),num=document.getElementById('snum'),weak=document.getElementById('weak'),caps=document.querySelectorAll('.cap');
+ var cl=function(v){return Math.max(0,Math.min(1,v))},sm=function(t){return t*t*(3-2*t)};
+ var win=[[0,.17],[.23,.42],[.46,.72],[.80,1.01]],tick=false;
+ function draw(){tick=false;var r=scene.getBoundingClientRect(),span=r.height-innerHeight;var p=span>0?cl(-r.top/span):0;
+  var z=sm(cl((p-.18)/.22)),o=sm(cl((p-.72)/.14));var sc=1+1.7*z-1.7*o;
+  board.style.transform='scale('+sc.toFixed(3)+')';
+  var f=sm(cl((p-.40)/.10));flip.style.transform='rotateY('+(180*f).toFixed(1)+'deg)';
+  var a=cl((p-.50)/.16);arc.setAttribute('stroke-dashoffset',(327-327*.72*a).toFixed(1));num.textContent=Math.round(72*a);
+  weak.style.opacity=(cl((p-.62)/.06)).toFixed(2);
+  I.forEach(function(d,i){d.style.opacity=(1-.82*z-.18*o).toFixed(2);var dx=(parseFloat(d.style.left)-50)*z*.25,dy=(parseFloat(d.style.top)-py)*z*.25;d.style.transform='translate('+dx.toFixed(1)+'%,'+dy.toFixed(1)+'%) rotate('+d.dataset.r+'deg)'});
+  P.forEach(function(d,i){var t=sm(cl((p-.80-i*.014)/.05));d.style.opacity=t.toFixed(2);d.style.transform='translateY('+((1-t)*26).toFixed(1)+'px) scale('+(.86+.14*t).toFixed(3)+') rotate('+d.dataset.r+'deg)'});
+  L.forEach(function(d){d.style.opacity=sm(cl((p-.86)/.06)).toFixed(2)});
+  caps.forEach(function(c,i){c.classList.toggle('show',p>=win[i][0]&&p<win[i][1])});
+ }
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(draw)}},{passive:true});addEventListener('resize',draw);draw();
+})();
+</script>
+<script>
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!rm&&'IntersectionObserver' in window){document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){var sib=el.parentNode.querySelectorAll(':scope > .rv');var i=Array.prototype.indexOf.call(sib,el);el.style.setProperty('--d',(Math.max(i,0)*90)+'ms');io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')})},1200);
+  var st=document.getElementById('stmt');
+  if(st){st.innerHTML=st.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');var ws=st.querySelectorAll('span');
+   var lit=function(){var r=st.getBoundingClientRect();var p=(innerHeight*.86-r.top)/(innerHeight*.5+r.height);p=Math.max(0,Math.min(1,p));var k=Math.round(p*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<k)})};
+   addEventListener('scroll',lit,{passive:true});lit()}
+  var tilt=document.getElementById('tilt'),box=document.getElementById('score');
+  if(tilt&&box){var set=function(x,y){tilt.style.transform='rotateX('+y.toFixed(2)+'deg) rotateY('+x.toFixed(2)+'deg)'};
+   var onScroll=function(){var r=box.getBoundingClientRect();var p=(r.top+r.height/2-innerHeight/2)/innerHeight;set(-14+p*10,10+p*26)};
+   addEventListener('scroll',onScroll,{passive:true});onScroll();
+   addEventListener('scroll',function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in')})},{passive:true});
+   box.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=box.getBoundingClientRect();set(((e.clientX-r.left)/r.width-.5)*26,(.5-(e.clientY-r.top)/r.height)*26)});
+   box.addEventListener('pointerleave',onScroll)}
+ }})();
+(function(){var el=document.getElementById('n');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var t0=null,end=72,d=1500;el.textContent='0';function f(t){if(!t0)t0=t+150;var p=Math.min(1,Math.max(0,(t-t0)/d));p=1-Math.pow(1-p,4);el.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})();
+</script>
+</body></html>
