@@ -143,6 +143,17 @@ footer a{color:var(--mut)}
  .arc{animation:draw 1.5s cubic-bezier(.16,1,.3,1) .15s both}
  @keyframes draw{from{stroke-dashoffset:1257}}
 }
+/* QA patch Dec 1: headline never sits on the notes */
+.cap{isolation:isolate}
+.cap.c1::before{content:"";position:absolute;z-index:-1;inset:-96px -100vw -200px;background:linear-gradient(to bottom,transparent,#0B0B0C 96px);pointer-events:none}
+/* note padding from the note, not the page; plan notes follow screen height too */
+.note{padding:calc(var(--n)*.08)}
+#plan .note{--n:min(clamp(80px,22vw,150px),11svh)}
+/* nothing under 11px */
+.plabel,.weak{font-size:max(12px,calc(var(--n)*.1))}
+.face.back i{font-size:max(11px,calc(var(--n)*.085))}
+/* 44px tap area on text links */
+.bar a,.steps .price a,.faq a{display:inline-block;padding:12px 0;margin:-12px 0}
 </style></head><body>
 <div class="wrap">
 <div class="bar"><a class="logo" href="#top"><i></i>ForwardStartups</a><a class="quiet" href="#tools">Tools and prices</a></div>
